@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholar-ly Courses</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="main">
+     
+        <div class="hero">
+            <div class="hero-overlay-bar">
+                <div class="hero-logo">
+                    <img src="assets/logo.png" alt="Logo" class="logo">
+                </div>
+                
+                <div class="hero-actions">
+                    <span id="login" class="login">Login</span>
+                    <button id="signup" class="signup">Signup for free</button>
+                </div>
+            </div>
+            <div class="hero-text">
+                <h1>Welcome to Scholar-ly</h1>
+                <p>Your path to learning starts here</p>
+                <input 
+                    id="searchBox"
+                    class="search"
+                    type="search"
+                    placeholder="Search for courses..."
+                >
+            </div>
+        </div>
+
+        <!-- Courses container -->
+        <div id="coursesContainer" class="courses-container"></div>
+
+        <!-- Educators Section -->
+        <section class="educators-section">
+            <h2>Educators</h2>
+            <div id="educatorsContainer" class="educators-container"></div>
+            <button id="addEducatorBtn" class="add-educator-btn">Add Teacher</button>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section">
+            <h2>About</h2>
+            <p>
+                Scholar-ly is an online course education webapp that allows students to learn online from anywhere. 
+                It provides 1-on-1 sessions with teachers, doubt solving, extra classes, and even calling features coming in the near future. 
+                Our platform is designed to make learning interactive, accessible, and effective for everyone.
+            </p>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section class="contact-section">
+            <h2 style="text-align: center;">Contact Us</h2>
+            <form class="bitter-cow-form" action="mailto:shubhi.c01@gmail.com" method="POST" enctype="text/plain">
+                <div class="bitter-cow-field">
+                    <input class="bitter-cow-input" type="text" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="bitter-cow-field">
+                    <input class="bitter-cow-input" type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="bitter-cow-field">
+                    <textarea class="bitter-cow-input" name="message" placeholder="Your Message" rows="4" required></textarea>
+                </div>
+                <button class="bitter-cow-button" type="submit">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- Loader Overlay -->
+    <div id="loaderOverlay" class="overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Signup Form Overlay -->
+    <div id="signupForm" class="form-overlay">
+        <form class="bitter-cow-form" autocomplete="off">
+            <div class="bitter-cow-title">Sign up</div>
+            <div class="bitter-cow-field">
+                <input class="bitter-cow-input" type="text" placeholder="Name" required>
+            </div>
+            <div class="bitter-cow-field">
+                <input class="bitter-cow-input" type="email" placeholder="Email" required>
+            </div>
+            <div class="bitter-cow-field">
+                <input class="bitter-cow-input" type="password" placeholder="Password" required>
+            </div>
+            <button class="bitter-cow-button" type="submit">Sign up</button>
+        </form>
+    </div>
+    <div id="LoginForm" class="login-overlay" style="display: none;">
+        <form class="bitter-cow-form" autocomplete="off">
+            <div class="bitter-cow-title">Login</div>
+            <div class="bitter-cow-field">
+                <input class="bitter-cow-input" type="email" placeholder="Email" required>
+            </div>
+            <div class="bitter-cow-field">
+                <input class="bitter-cow-input" type="password" placeholder="Password" required>
+            </div>
+            <button class="bitter-cow-button" type="submit">Login</button>
+        </form>
+    </div>
+
+    <!-- Modal for Course Details -->
+    <div id="courseModal" class="modal-overlay">
+      <div class="modal-content">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-loader" id="modalLoader">
+          <div class="loader"></div>
+        </div>
+        <div class="modal-body" id="modalBody" style="display:none;">
+          <div class="modal-avatar-section">
+            <img id="modalAvatar" src="" alt="Course Avatar">
+          </div>
+          <div class="modal-course-info">
+            <h2 id="modalTitle"></h2>
+            <p id="modalDesc"></p>
+            <ul class="modal-details-list">
+              <li><strong>Total Videos:</strong> <span id="modalVideos"></span></li>
+              <li><strong>Certificate:</strong> <span id="modalCertificate"></span></li>
+            </ul>
+            <div>
+              <strong>Benefits:</strong>
+              <ul id="modalBenefits" class="modal-benefits-list"></ul>
+            </div>
+            <button id="getStartedBtn" class="modal-get-started">Get Started</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
